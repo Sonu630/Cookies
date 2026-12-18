@@ -31,3 +31,20 @@ model Order {
   total         Int
   paymentMethod String   @default("cod")
 }
+model User {
+  id        String   @id @default(cuid())
+  phone     String   @unique
+  name      String?
+  cart      String   @default("{}")
+  createdAt DateTime @default(now())
+}
+model Otp {
+  id        String   @id @default(cuid())
+  phone     String
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([phone])
+}
